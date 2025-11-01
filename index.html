@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Example</title>
+</head>
+
+<body>
+    <p id="demo"></p>
+    <p id="demo1"></p>
+    <p id="details"></p>
+    <p id="hello"></p>
+    <p id="welcome"></p>
+    <p id="detail"></p>
+
+    <script>
+       
+        class Student {
+            constructor(name, age, rollno) {
+                this.name = name;
+                this.age = age;
+                this.rollno = rollno;
+            }
+
+           
+            birthYear() {
+                let date = new Date();
+                return date.getFullYear() - this.age;
+            }
+
+           
+            static hello() {
+                return "Hello Students";
+            }
+
+            static welcome() {
+                return "Welcome to the class";
+            }
+        }
+
+       
+         student1 = new Student("Alice", 20, 101);
+         student2 = new Student("Bob", 22, 102);
+
+        document.getElementById("demo").innerHTML =
+            "Name: " + student1.name +
+            "<br> Age: " + student1.age +
+            "<br> Roll No: " + student1.rollno;
+
+        document.getElementById("demo1").innerHTML =
+            "Birth Year of Bob: " + student2.birthYear();
+
+        document.getElementById("details").innerHTML =
+            "Birth Year of Alice: " + student1.birthYear();
+
+        document.getElementById("hello").innerHTML = Student.hello();
+        document.getElementById("welcome").innerHTML = Student.welcome();
+
+      
+        class Car {
+            constructor(brand, model, year) {
+                this.brand = brand;
+                this.model = model;
+                this.year = year;
+            }
+
+            present() {
+                return "I have a " + this.brand + " " + this.model + " (" + this.year + ")";
+            }
+        }
+
+        class Model extends Car {
+            constructor(brand, model, year, color) {
+                super(brand, model, year);
+                this.color = color;
+            }
+
+            show() {
+                return this.present() + ", color: " + this.color;
+            }
+        }
+
+      
+        const myCar = new Model("Ford", "Mustang", 2021, "Red");
+        document.getElementById("detail").innerHTML = myCar.show();
+    </script>
+</body>
+
+</html>
